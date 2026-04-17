@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ramjot — Index</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0e13;
+    --surface: #111419;
+    --card: #161b24;
+    --border: #1f2733;
+    --accent: #38bdf8;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --accent4: #fb923c;
+    --accent5: #f472b6;
+    --text: #d4dce8;
+    --muted: #5a6a7e;
+    --link: #7dd3fc;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans', sans-serif; min-height: 100vh; }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: sticky; top: 0; z-index: 100;
+    overflow-x: auto;
+  }
+  .nav-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent);
+    padding: 16px 24px 16px 0;
+    border-right: 1px solid var(--border);
+    margin-right: 8px;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  nav a {
+    padding: 16px 16px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.18s;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  nav a:hover { color: var(--text); }
+  nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  main { max-width: 1140px; margin: 0 auto; padding: 40px 40px 80px; }
+
+  .page-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  /* GRID */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .grid.wide-grid { grid-template-columns: 1fr; }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .card:hover { border-color: #2d3a4e; transform: translateY(-1px); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .card-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* dot colors */
+  .d-blue { background: var(--accent); }
+  .d-purple { background: var(--accent2); }
+  .d-green { background: var(--accent3); }
+  .d-orange { background: var(--accent4); }
+  .d-pink { background: var(--accent5); }
+  .d-gray { background: #64748b; }
+  .d-red { background: #f87171; }
+
+  /* LINKS */
+  .link-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .link-list li { display: flex; align-items: baseline; gap: 8px; }
+  .link-list a {
+    color: var(--link);
+    text-decoration: none;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    transition: color 0.15s;
+  }
+  .link-list a:hover { color: #fff; text-decoration: underline; }
+  .link-arrow { color: var(--muted); font-size: 0.7rem; flex-shrink: 0; }
+  .link-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding-left: 14px;
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  /* wide card links */
+  .link-list.cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 6px 16px;
+  }
+
+  /* CMD */
+  .cmd {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent3);
+    word-break: break-all;
+    margin-bottom: 8px;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .cmd:hover { border-color: var(--accent3); }
+  .cmd:last-child { margin-bottom: 0; }
+  .cmd-label { font-size: 0.65rem; color: var(--muted); margin-bottom: 6px; font-family: 'IBM Plex Sans', sans-serif; }
+
+  /* section gap */
+  .section-gap { margin-top: 24px; }
+
+  /* inline list */
+  .inline-links { font-size: 0.875rem; line-height: 2; }
+  .inline-links a { color: var(--link); text-decoration: none; margin-right: 4px; }
+  .inline-links a:hover { color: #fff; text-decoration: underline; }
+  .sep { color: var(--border); margin: 0 4px; }
+
+  footer {
+    text-align: center;
+    padding: 32px 40px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 16px; }
+    main { padding: 24px 16px 60px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">// Ramjot</a>
+  <a href="index.html" class="active">Home</a>
+  <a href="soft1.html">Softwares I</a>
+  <a href="soft2.html">Softwares II</a>
+  <a href="soft3.html">Softwares III</a>
+</nav>
+
+<main>
+  <div class="page-title">// Index — Links &amp; Resources</div>
+
+  <!-- EQUITY / STOCK MARKETS -->
+  <div class="grid">
+
+    <div class="card" style="grid-column: 1 / -1">
+      <div class="card-header"><span class="card-dot d-green"></span><span class="card-title">Equity Cash &amp; F&amp;O — NSE / BSE</span></div>
+      <ul class="link-list cols">
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/products/content/equities/indices/historical_index_data.htm" target="_blank">Historical Index Data [CASH]</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/products/content/derivatives/equities/historical_fo.htm" target="_blank">Historical Contract Price Vol [FUTURE]</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/products/content/derivatives/currency/historical_contract_cd.htm" target="_blank">Historical Contract Price [CURRENCY]</a></li>
+        <li><span class="link-arrow">›</span><a href="http://nseindia.com/products/content/equities/equities/eq_security.htm" target="_blank">Security-wise Archives (Equities)</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/products/content/derivatives/equities/homepage_fo.htm" target="_blank">NSE F&amp;O Bhav Copy</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/products/content/all_daily_reports.htm" target="_blank">NSE Spot Bhav Copy</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.nseindia.com/get-quotes/derivatives?symbol=NIFTY#eq-derivatives-historicaldata" target="_blank">NIFTY [Futures]</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/live_market/dynaContent/live_watch/live_index_watch.htm" target="_blank">NSE Cash Live</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.bseindia.com/eqstreamer/StreamerMarketwatch.html?flag=1" target="_blank">BSE Sensex/Stocks Streamer</a></li>
+        <li><span class="link-arrow">›</span><a href="http://moneycontrol.com/terminal/?index=9" target="_blank">Live Terminal (MoneyControl)</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/products/content/equities/equities/eq_new_high_low.htm" target="_blank">New 52 Week High Low</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.nseindia.com/companytracker/cmtracker.jsp?symbol=NESCO" target="_blank">Shareholding Tracker</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.moneycontrol.com/stocks/fno/view_option_chain.php?sc_id=" target="_blank">Option Chain Snapshot</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/live_market/dynaContent/live_analysis/top_gainers_losers.htm" target="_blank">NSE Top Gainers / Losers</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.moneycontrol.com/stocks/marketstats/index.php" target="_blank">MoneyControl Technical</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.moneycontrol.com/india/stockmarket/price-increase-volume-increase/marketstatistics/nse/2days.html" target="_blank">Price Increase + Volume Increase</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.moneycontrol.com/stocks/marketstats/nse_vshockers/index.html" target="_blank">Volume Shockers — NSE</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.nseindia.com/products/content/derivatives/equities/sec_ban.htm" target="_blank">Securities in Ban Period</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.nseindia.com/products/content/equities/ipos/hist_ipo.htm" target="_blank">Past Issue IPO</a></li>
+      </ul>
+    </div>
+
+    <!-- Margin Calculators -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-orange"></span><span class="card-title">Margin &amp; Brokerage Calculators</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="https://www.google.com/search?q=MCX+margin+calculator" target="_blank">MCX Margin Calculator</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.google.com/search?q=NCDEX+margin+calculator" target="_blank">NCDEX Margin Calculator</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.google.com/search?q=currency+margin+calculator" target="_blank">Currency Margin Calculator</a></li>
+        <li><span class="link-arrow">›</span><a href="http://zerodha.com/margin-calculator/SPAN" target="_blank">Zerodha SPAN Margin</a></li>
+        <li><span class="link-arrow">›</span><a href="https://zerodha.com/brokerage-calculator" target="_blank">Zerodha Brokerage Calc</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.samco.in/technology/brokerage_calculator" target="_blank">Samco Brokerage Calc</a></li>
+      </ul>
+    </div>
+
+    <!-- World Indices -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-blue"></span><span class="card-title">World Indices &amp; Finance</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="https://www.investing.com/indices/major-indices" target="_blank">Major World Indices</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.investing.com/economic-calendar/" target="_blank">Investing.com Economic Calendar</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.forexfactory.com/" target="_blank">ForexFactory Economic Calendar</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.google.com/finance#stockscreener" target="_blank">Google Finance</a></li>
+        <li><span class="link-arrow">›</span><a href="https://finance.yahoo.com/" target="_blank">Yahoo Finance</a></li>
+        <li><span class="link-arrow">›</span><a href="http://in.reuters.com/finance/markets/" target="_blank">Reuters Finance</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.investing.com/indices/india-50-futures?cid=101810" target="_blank">SGX Nifty</a></li>
+      </ul>
+    </div>
+
+    <!-- FII/DII -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-purple"></span><span class="card-title">FII / DII Activity</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/products/content/equities/equities/fii_dii_market_today.htm" target="_blank">NSE India Cash</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/products/content/derivatives/equities/homepage_fo.htm" target="_blank">NSE India Derivatives</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.nirmalbang.com/derivative/fii-statistics.aspx" target="_blank">NirmalBang</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.traderscockpit.com/?pageView=fii-dii-in-india" target="_blank">Traders Cockpit</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.moneycontrol.com/stocks/marketstats/fii_dii_activity/" target="_blank">MoneyControl FII/DII</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.moneycontrol.com/stocks/fno/marketstats/options/high_oi/index.php?opttopic=high_oi&optinst=indopt&sel_mth=all&sort_order=1" target="_blank">Index Options OI</a></li>
+      </ul>
+    </div>
+
+    <!-- Stock Screeners -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-green"></span><span class="card-title">Stock Screeners &amp; Research</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="http://www.topstockresearch.com/TopMenu/ScreenerByStocksHignsAndLowsInIndianMarket.html" target="_blank">TopStockResearch</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.vfmdirect.com/stocks/index.shtml" target="_blank">VFMDirect</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.hdfcsec.com/StockScreener/" target="_blank">HDFC Stock Screener</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.moneycontrol.com/technicals/gapup/nse/index.html" target="_blank">Gap-up Stocks</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.moneycontrol.com/stocks/marketstats/bse_weeklygainer/" target="_blank">Gainers of Last Week</a></li>
+      </ul>
+    </div>
+
+    <!-- Commodity -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-orange"></span><span class="card-title">Commodity</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="https://www.mcxindia.com/market-data/bhavcopy" target="_blank">MCX India Bhavcopy</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.icexindia.com/MarketData/bhavcopy.aspx" target="_blank">ICEX India Bhavcopy</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.ncdex.com/MarketData/FuturePrices.aspx" target="_blank">NCDEX Bhavcopy</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.ncdex.com/MarketData/LiveFuturesQuotes.aspx" target="_blank">NCDEX Live Price</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.investing.com/commodities/real-time-futures" target="_blank">Commodities Live (investing.com)</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.investing.com/commodities/gold" target="_blank">Gold</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.investing.com/commodities/silver" target="_blank">Silver</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.investing.com/commodities/crude-oil" target="_blank">Crude Oil (Nymex)</a></li>
+        <li><span class="link-arrow">›</span><a href="http://market.mcxdata.in/" target="_blank">Commodity Live Market</a></li>
+      </ul>
+    </div>
+
+    <!-- Currency -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-blue"></span><span class="card-title">Currency</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="http://www1.nseindia.com/live_market/dynaContent/live_watch/curr_der_stock_watch.htm" target="_blank">NSE India Currency</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.msei.in/markets/currency/live-report/pricewatch.aspx" target="_blank">MSE-SX Currency</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.moneycontrol.com/currencies/pricewatch/" target="_blank">MoneyControl Currencies</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.investing.com/currencies/usd-inr" target="_blank">USD/INR (Investing.com)</a></li>
+      </ul>
+    </div>
+
+    <!-- Banks -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-pink"></span><span class="card-title">Banks — Net Banking</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="https://retail.onlinesbi.com/retail/login.htm" target="_blank">SBI</a></li>
+        <li><span class="link-arrow">›</span><a href="https://infinity.icicibank.com/corp/AuthenticationController" target="_blank">ICICI Bank</a></li>
+        <li><span class="link-arrow">›</span><a href="https://retail.axisbank.co.in/wps/portal/rBanking/axisebanking" target="_blank">Axis Bank</a></li>
+        <li><span class="link-arrow">›</span><a href="https://indusnet.indusind.com/corp/BANKAWAY" target="_blank">IndusInd</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.kotak.com/j1001mp/netapp/MainPage.jsp" target="_blank">Kotak</a></li>
+        <li><span class="link-arrow">›</span><a href="https://netbanking.aubank.in/drb/" target="_blank">AU Bank</a></li>
+        <li><span class="link-arrow">›</span><a href="https://my.idfcfirstbank.com/login" target="_blank">IDFC First Bank</a></li>
+        <li><span class="link-arrow">›</span><a href="https://yesonline.yesbank.co.in/index.html?module=login" target="_blank">YES Bank</a></li>
+        <li><span class="link-arrow">›</span><a href="https://online.rblbank.com/corp" target="_blank">RBL Bank</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.sbicard.com/creditcards/app/user/login" target="_blank">SBI Card</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.tatacard.com/creditcards/app/user/login" target="_blank">Tata Card</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.citibank.co.in/ibank/login/IQPin1.jsp" target="_blank">Citibank</a></li>
+      </ul>
+    </div>
+
+    <!-- Misc Tools -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-gray"></span><span class="card-title">Privacy &amp; Network Tools</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="http://www.whatismyip.com" target="_blank">What Is My IP</a></li>
+        <li><span class="link-arrow">›</span><a href="http://tools.ip2location.com/ib1" target="_blank">IP Location</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.torproject.org/projects/torbrowser.html.en" target="_blank">Tor Project</a></li>
+        <li><span class="link-arrow">›</span><a href="https://tails.boum.org/" target="_blank">Tails OS</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.whonix.org/" target="_blank">Whonix</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.preyproject.com/" target="_blank">Prey Project</a></li>
+        <li><span class="link-arrow">›</span><a href="http://virusscan.jotti.org/en-gb" target="_blank">Online Virus Scan</a></li>
+        <li><span class="link-arrow">›</span><a href="http://emailipleak.com/" target="_blank">Email Leak Test</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.yougetsignal.com/tools/visual-tracert/" target="_blank">Visual Tracert Tool</a></li>
+      </ul>
+    </div>
+
+    <!-- Temp Mail / Anonymity -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-purple"></span><span class="card-title">Temp Mail &amp; Anonymity</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="https://10minutemail.com/" target="_blank">10 Minute Mail ¹</a></li>
+        <li><span class="link-arrow">›</span><a href="https://10minutemail.net/" target="_blank">10 Minute Mail ²</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.mailinator.com" target="_blank">Mailinator</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.spamgourmet.com/" target="_blank">SpamGourmet</a></li>
+        <li><span class="link-arrow">›</span><a href="https://www.fakenamegenerator.com/" target="_blank">Fake Name Generator</a></li>
+      </ul>
+    </div>
+
+    <!-- India Misc -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-green"></span><span class="card-title">India — Govt &amp; Utilities</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="https://mausam.imd.gov.in/" target="_blank">IMD INSAT Satellite Image</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.imdahm.gov.in/" target="_blank">Met Centre Ahmedabad</a></li>
+        <li><span class="link-arrow">›</span><a href="https://resident.uidai.net.in/update-data" target="_blank">Aadhaar Update</a></li>
+        <li><span class="link-arrow">›</span><a href="http://ceo.gujarat.gov.in/" target="_blank">Chief Electoral Officer, Gujarat</a></li>
+        <li><span class="link-arrow">›</span><a href="https://erms.gujarat.gov.in/ceo-gujarat/master/frmEPDFRoll.aspx" target="_blank">Electoral Roll Gujarat</a></li>
+        <li><span class="link-arrow">›</span><a href="http://enquiry.indianrail.gov.in/ntes/" target="_blank">Indian Rail Running Status</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.indianrail.gov.in/inet_curbkg_Enq.html" target="_blank">IndianRail Booking Enquiry</a></li>
+        <li><span class="link-arrow">›</span><a href="https://en.wikipedia.org/wiki/List_of_RTO_districts_in_India" target="_blank">RTO Districts in India</a></li>
+      </ul>
+    </div>
+
+    <!-- Travel -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-blue"></span><span class="card-title">Travel &amp; World</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="https://www.timaticweb2.com/integration/external.php?ref=d975cfc59f5c0abd06d16e872198110b" target="_blank">Timatic — Visa &amp; Health</a></li>
+        <li><span class="link-arrow">›</span><a href="http://wikitravel.org/en" target="_blank">WikiTravel</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.thetimenow.com/" target="_blank">The Time Now</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.worldtimezone.com" target="_blank">World Time Zone</a></li>
+        <li><span class="link-arrow">›</span><a href="http://en.wikipedia.org/wiki/List_of_country_calling_codes" target="_blank">Country Calling Codes</a></li>
+        <li><span class="link-arrow">›</span><a href="http://countrycode.org/" target="_blank">Country Code Lookup</a></li>
+        <li><span class="link-arrow">›</span><a href="http://radio.garden/live" target="_blank">World Radios Online</a></li>
+      </ul>
+    </div>
+
+    <!-- Misc Useful -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-gray"></span><span class="card-title">Misc Useful Links</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="http://brucejohnson.ca/SpecialCharacters.html" target="_blank">Special Characters</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.medguideindia.com/drugs_new.php" target="_blank">Medic Guide India</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.ssyoutube.com" target="_blank">YouTube Download</a></li>
+        <li><span class="link-arrow">›</span><a href="http://realizedone.com/" target="_blank">Spiritual Quotes</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.themoviespoiler.com" target="_blank">The Movie Spoiler</a></li>
+        <li><span class="link-arrow">›</span><a href="http://net2ftp.nl.eu.org" target="_blank">Net2FTP</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.4shared.com/" target="_blank">4shared.com</a></li>
+        <li><span class="link-arrow">›</span><a href="https://telegram.org/dl/desktop/win_portable" target="_blank">Telegram Portable (Win)</a></li>
+      </ul>
+    </div>
+
+    <!-- Spoof Mails -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-red"></span><span class="card-title">Spoof / Anonymous Mail</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="http://emkei.cz/" target="_blank">emkei.cz</a></li>
+        <li><span class="link-arrow">›</span><a href="http://deadfake.com/Send.aspx" target="_blank">deadfake.com</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.anonymailer.net/" target="_blank">anonymailer.net</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.sendanonymousemail.net/" target="_blank">sendanonymousemail.net</a></li>
+      </ul>
+    </div>
+
+    <!-- Misc Ref pages -->
+    <div class="card">
+      <div class="card-header"><span class="card-dot d-orange"></span><span class="card-title">Reference Pages</span></div>
+      <ul class="link-list">
+        <li><span class="link-arrow">›</span><a href="http://www.apexdoubleglazing.com/ramjot/google.htm" target="_blank">Google Links</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.apexdoubleglazing.com/ramjot/formulas.htm" target="_blank">Formulas &amp; Measurements</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.apexdoubleglazing.com/ramjot/commands.txt" target="_blank">Commands (txt)</a></li>
+        <li><span class="link-arrow">›</span><a href="http://www.apexdoubleglazing.com/ramjot/tradingview.htm" target="_blank">TradingView</a></li>
+        <li><span class="link-arrow">›</span><a href="https://drive.google.com/drive/folders/1PZ-jVggxj2GoOE36t_U86vTmQlr4eyC5" target="_blank">ADG Drive Folder 1</a></li>
+        <li><span class="link-arrow">›</span><a href="https://drive.google.com/drive/folders/1eCKw2nRPInL5-yOEk3DHKJhEyPPBhh9h" target="_blank">ADG Drive Folder 2</a></li>
+      </ul>
+    </div>
+
+  </div><!-- /grid -->
+</main>
+
+<footer>// Ramjot Index &nbsp;·&nbsp; Rebuilt with care</footer>
+
+</body>
+</html>
